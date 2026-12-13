@@ -7,7 +7,6 @@ export default function App() {
 const [seasons, setSeasons] = useState([])
 const [selectedYear, setSelectedYear] = useState(null)
 
-
   useEffect(() => {
     async function getSelectedYear() {
       const response = await fetch('/api/seasons')
@@ -16,11 +15,15 @@ const [selectedYear, setSelectedYear] = useState(null)
     }
     getSelectedYear()
   }, []);
-  // TODO: Fetch GET /api/seasons on mount. Store the years and selected season
-  // in React state. Select the latest available season by default.
-  // TODO: Fetch GET /api/rankings/{year} when the selection changes. Cancel
-  // stale requests and store the results, loading state, and any error.
-  // TODO: Configure a local API proxy or allow the frontend origin in FastAPI.
+
+    useEffect(() => {
+    async function getSelectedSeason() {
+      const response = await fetch(`/api/rankings/${selectedYear}`)
+      const rankings = await response.json()
+      console.log(rankings)
+    }
+    getSelectedSeason()
+  }, []);
 
   return (
     <main>
